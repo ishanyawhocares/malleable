@@ -81,8 +81,8 @@ A synthetic world, so that nothing can leak in from real data and every answer i
 - **Meta people**: used only to build new-fact episodes during training.
 - **Evaluation people**: never seen in training.
 
-At evaluation time the model learns 200 new facts **one after another**, each from a
-single sentence and a single SGD step. Then it is asked:
+At evaluation time the model learns a sequence of new facts **one after another**
+(100 in `configs/small.json`), each from a single sentence and a single SGD step. Then it is asked:
 
 | probe | taught | asked |
 |---|---|---|
@@ -91,7 +91,7 @@ single sentence and a single SGD step. Then it is asked:
 | inference | (and known: Stoumel is in Kaivo) | `Q: Which country does Bora Teith live in? A:` -> `Kaivo.` |
 
 Reported per probe kind: accuracy right after learning each fact (`immediate/*`), after
-all 200 facts (`final/*`, which shows forgetting), plus how much old knowledge survives
+all facts (`final/*`, which shows forgetting), plus how much old knowledge survives
 (`retain_*`) and how pretraining loss moves (`lm_*`).
 
 ## Quick start
@@ -144,7 +144,21 @@ Every file is short and does one thing.
 
 ## Status
 
-Early. The code runs and is tested; the core question is not answered yet.
+Early. The code runs and is tested, and the baseline reproduces the problem (see
+below). The malleable run on the same setting has not been done yet.
+
+**Baseline, `configs/small.json`, standard mode, CPU, 1 seed:**
+
+| | before learning | after learning 100 new facts |
+|---|---|---|
+| old facts, question form | 0.975 | 0.450 |
+| new facts, recall | - | 0.110 |
+| new facts, paraphrase | - | 0.050 |
+| new facts, inference (chance 0.20) | - | 0.160 |
+
+The model knows its pretraining world, but learning new facts one at a time with
+plain SGD barely works beyond the exact wording and wipes out half of what it knew.
+That is the gap Malleable is trying to close.
 **If a standard model with replay or a tuned learning rate matches the malleable
 model, the idea is dead, and we will say so here.**
 
