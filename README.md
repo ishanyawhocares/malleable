@@ -56,3 +56,18 @@ generalise and stay local. Nothing changes at inference time: no memory module, 
 retrieval, no special architecture. It is still one plain transformer updated with
 plain SGD.
 
+## Related work
+
+Pieces of this exist; the combination, as a language-model pretraining objective with
+scaling curves, is what this repo is for. Closest neighbours:
+
+- **MAML** (Finn et al., 2017) - meta-learning through inner gradient steps.
+- **OML** (Javed and White, 2019) - meta-learning representations for continual learning.
+- **Editable Neural Networks** (Sinitsin et al., 2020) - training so that edits stay local.
+- **MEND, ROME, MEMIT** - editing facts in a trained model after the fact.
+- **Titans, test-time training** - architectures that learn at test time.
+- **Physics of Language Models 3.1** (Allen-Zhu and Li, 2023) - why models fail to
+  extract knowledge they have memorised.
+
+Checking this list properly is open work: see [docs/RESEARCH_LOG.md](docs/RESEARCH_LOG.md).
+
