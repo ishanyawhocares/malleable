@@ -32,3 +32,27 @@ usually goes wrong in three ways:
 
 Retrieval and long context work around this. They do not fix it.
 
+## The idea
+
+Standard pretraining asks only one question of the weights: *do you predict the next
+token?* Malleable adds a second: *if you take one plain gradient step on something
+new, do you learn it properly?*
+
+At every training step, for a few new-fact episodes:
+
+1. Take a temporary SGD step on the single sentence that teaches the fact.
+2. With the updated weights, ask about the fact in different words and ask for an
+   inference that needs it (**learn** loss).
+3. With the updated weights, measure loss on ordinary pretraining text (**retain** loss).
+4. Backpropagate both losses *through the update step* into the original weights.
+
+```
+loss = next_token(θ) + w_learn · probes(θ') + w_retain · next_token(θ')
+       where θ' = θ − α ∇ next_token(θ; new sentence)
+```
+
+The weights are pushed towards places in parameter space where ordinary SGD updates
+generalise and stay local. Nothing changes at inference time: no memory module, no
+retrieval, no special architecture. It is still one plain transformer updated with
+plain SGD.
+
