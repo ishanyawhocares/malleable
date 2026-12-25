@@ -2,7 +2,10 @@
 
 import random
 
-ONSETS = ["b", "d", "f", "g", "k", "l", "m", "n", "p", "r", "s", "t", "v", "z", "br", "dr", "kr", "st", "th", "sh"]
+ONSETS = [
+    "b", "d", "f", "g", "k", "l", "m", "n", "p", "r",
+    "s", "t", "v", "z", "br", "dr", "kr", "st", "th", "sh",
+]
 VOWELS = ["a", "e", "i", "o", "u", "ai", "ou", "ei"]
 CODAS = ["", "", "n", "r", "l", "s", "th", "m"]
 
