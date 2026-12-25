@@ -31,7 +31,7 @@ class Config:
     warmup: int = 100
 
     # malleable objective
-    inner_lr: float = 0.1
+    inner_lr: float = 0.003
     inner_steps: int = 1
     meta_batch: int = 4          # new-fact episodes per outer step
     first_order: bool = False    # skip second derivatives through the inner step
@@ -40,7 +40,7 @@ class Config:
 
     # evaluation
     eval_facts: int = 200        # facts learned one after another at eval time
-    eval_lr: float = 0.1
+    eval_lr: float = 0.003
     eval_steps: int = 1
     eval_replay: int = 0         # pretraining sequences replayed per eval update
 

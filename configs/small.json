@@ -1,7 +1,9 @@
 {
-  "n_people": 400, "n_meta_people": 400, "n_eval_people": 200,
+  "n_people": 100, "n_meta_people": 100, "n_eval_people": 50,
+  "n_cities": 20, "n_countries": 5,
   "block_size": 96, "n_layer": 4, "n_head": 4, "n_embd": 128,
-  "steps": 3000, "batch_size": 32, "meta_batch": 4,
-  "eval_facts": 200, "eval_every": 500,
+  "steps": 3000, "batch_size": 32, "lr": 0.001, "meta_batch": 4,
+  "inner_lr": 0.003, "eval_lr": 0.003,
+  "eval_facts": 100, "eval_every": 1000,
   "out_dir": "runs/small"
 }
