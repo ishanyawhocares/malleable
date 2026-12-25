@@ -50,6 +50,7 @@ class Config:
     eval_every: int = 500
     out_dir: str = "runs/default"
     device: str = "auto"
+    wandb: bool = False
 
     @classmethod
     def load(cls, path, **overrides):
