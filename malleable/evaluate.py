@@ -44,7 +44,8 @@ def heldout_lm(model, data, device, batches=8, batch_size=32):
 
 def old_knowledge_probes(data, n=200):
     """Question-form probes about people from the pretraining corpus."""
-    facts = random.Random(0).sample(data.world.facts("pretrain"), n)
+    pool = data.world.facts("pretrain")
+    facts = random.Random(0).sample(pool, min(n, len(pool)))
     return [p for f in facts for p in make_probes(data.world, f) if p.kind != "recall"]
 
 
