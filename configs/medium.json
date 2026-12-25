@@ -1,0 +1,9 @@
+{
+  "n_people": 400, "n_meta_people": 400, "n_eval_people": 200,
+  "n_cities": 40, "n_countries": 10,
+  "block_size": 96, "n_layer": 6, "n_head": 6, "n_embd": 192,
+  "steps": 12000, "batch_size": 64, "lr": 0.001, "meta_batch": 4,
+  "inner_lr": 0.003, "eval_lr": 0.003,
+  "eval_facts": 400, "eval_every": 2000,
+  "out_dir": "runs/medium"
+}
