@@ -94,3 +94,28 @@ Reported per probe kind: accuracy right after learning each fact (`immediate/*`)
 all 200 facts (`final/*`, which shows forgetting), plus how much old knowledge survives
 (`retain_*`) and how pretraining loss moves (`lm_*`).
 
+## Quick start
+
+```bash
+git clone https://github.com/ishanyawhocares/malleable && cd malleable
+pip install -r requirements.txt
+
+# baseline and method, same data, same steps
+python scripts/train.py configs/small.json --mode standard  --out_dir runs/standard
+python scripts/train.py configs/small.json --mode malleable --out_dir runs/malleable
+
+python scripts/compare.py runs/standard runs/malleable --plot runs/compare.png
+```
+
+No GPU? Use the Colab or Kaggle notebook: [notebooks/colab.ipynb](notebooks/colab.ipynb).
+`configs/small.json` is sized for a free T4 GPU.
+
+Other useful commands:
+
+```bash
+make test                                     # unit tests, CPU, about 20 seconds
+python scripts/train.py configs/small.json --mode malleable --first_order   # cheaper approximation
+python scripts/evaluate.py runs/standard/model.pt --eval_replay 8           # baseline with replay
+python scripts/train.py configs/small.json --mode malleable --wandb         # log to Weights & Biases
+```
+
