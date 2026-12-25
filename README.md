@@ -119,3 +119,19 @@ python scripts/evaluate.py runs/standard/model.pt --eval_replay 8           # ba
 python scripts/train.py configs/small.json --mode malleable --wandb         # log to Weights & Biases
 ```
 
+## Code map
+
+Every file is short and does one thing.
+
+| file | what it does |
+|---|---|
+| `malleable/config.py` | all hyperparameters, one dataclass |
+| `malleable/names.py`, `templates.py`, `world.py` | the synthetic world |
+| `malleable/corpus.py` | world -> pretraining documents, teaching sentences, probes |
+| `malleable/batches.py`, `data.py` | text -> tensors |
+| `malleable/model.py` | a small GPT (manual attention, so second derivatives work) |
+| `malleable/inner.py` | the differentiable inner SGD step |
+| `malleable/train.py` | both training objectives and the loop |
+| `malleable/evaluate.py` | the sequential new-fact evaluation |
+| `malleable/tracking.py`, `report.py` | JSONL logs, W&B, tables and plots |
+
