@@ -135,3 +135,19 @@ Every file is short and does one thing.
 | `malleable/evaluate.py` | the sequential new-fact evaluation |
 | `malleable/tracking.py`, `report.py` | JSONL logs, W&B, tables and plots |
 
+## Tracking experiments
+
+- Every run writes `config.json`, `metrics.jsonl` and `model.pt` to its `out_dir`.
+- `--wandb` mirrors metrics to Weights & Biases.
+- Results, including negative ones, go in [docs/RESEARCH_LOG.md](docs/RESEARCH_LOG.md).
+- The plan and decision criteria are in [docs/PLAN.md](docs/PLAN.md).
+
+## Status
+
+Early. The code runs and is tested; the core question is not answered yet.
+**If a standard model with replay or a tuned learning rate matches the malleable
+model, the idea is dead, and we will say so here.**
+
+## License
+
+MIT
