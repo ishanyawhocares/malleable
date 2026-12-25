@@ -1,0 +1,8 @@
+{
+  "n_people": 60, "n_meta_people": 60, "n_eval_people": 20,
+  "n_cities": 10, "n_countries": 4,
+  "block_size": 96, "n_layer": 2, "n_head": 2, "n_embd": 64,
+  "steps": 60, "batch_size": 8, "meta_batch": 2,
+  "eval_facts": 20, "log_every": 10, "eval_every": 0,
+  "out_dir": "runs/tiny"
+}
