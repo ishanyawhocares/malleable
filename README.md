@@ -71,3 +71,26 @@ scaling curves, is what this repo is for. Closest neighbours:
 
 Checking this list properly is open work: see [docs/RESEARCH_LOG.md](docs/RESEARCH_LOG.md).
 
+## The testbed
+
+A synthetic world, so that nothing can leak in from real data and every answer is checkable.
+
+- Made-up countries, cities and people. Each person has a home city and a job.
+- **Pretraining people**: every fact about them is written out in several forms
+  (statements, questions, inferences). This teaches the model how forms relate.
+- **Meta people**: used only to build new-fact episodes during training.
+- **Evaluation people**: never seen in training.
+
+At evaluation time the model learns 200 new facts **one after another**, each from a
+single sentence and a single SGD step. Then it is asked:
+
+| probe | taught | asked |
+|---|---|---|
+| recall | `Bora Teith lives in Stoumel.` | `Bora Teith lives in` -> `Stoumel.` |
+| paraphrase | | `Q: Where does Bora Teith live? A:` -> `Stoumel.` |
+| inference | (and known: Stoumel is in Kaivo) | `Q: Which country does Bora Teith live in? A:` -> `Kaivo.` |
+
+Reported per probe kind: accuracy right after learning each fact (`immediate/*`), after
+all 200 facts (`final/*`, which shows forgetting), plus how much old knowledge survives
+(`retain_*`) and how pretraining loss moves (`lm_*`).
+
