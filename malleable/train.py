@@ -25,15 +25,16 @@ from .tracking import Tracker
 from .utils import lr_at, pick_device, seed_everything
 
 
-def episode_text(ep):
-    return " ".join([ep.passage] + [p.prompt + p.answer for p in ep.probes])
+def episode_texts(ep):
+    """The passage and each probe as separate rows, so every row fits in the block."""
+    return [ep.passage] + [p.prompt + p.answer for p in ep.probes]
 
 
 def standard_loss(model, data, cfg, device):
     x, y = data.stream.sample(cfg.batch_size)
     loss = lm_loss(model(x.to(device)), y.to(device))
     eps = [data.meta_episode() for _ in range(cfg.meta_batch)]
-    ex, ey = pad_texts([episode_text(e) for e in eps])
+    ex, ey = pad_texts([t for e in eps for t in episode_texts(e)])
     extra = lm_loss(model(ex.to(device)), ey.to(device))
     return loss + extra, {"lm": loss.item(), "episode_lm": extra.item()}
 
